@@ -1,0 +1,1106 @@
+@charset "utf-8";
+/* ==========================================================================
+   PROJETO APÓ — Estrutura Horizontal de Exposição
+   Base arquitetônica inspirada em digitalcurator.art (análise REA)
+   Identidade Oficial: Tabatinga #F3EDE1 · Jenipapo #191715 · Urucum #9E3322
+   Tipografia Oficial: Bell MT (Títulos) + Inter (Subtítulos & Corpo)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Bell MT Local';
+  src: local('Bell MT'), url('file:///C:/Windows/Fonts/BELL.TTF') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Bell MT Local';
+  src: local('Bell MT Italic'), url('file:///C:/Windows/Fonts/BELLI.TTF') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Bell MT Local';
+  src: local('Bell MT Bold'), url('file:///C:/Windows/Fonts/BELLB.TTF') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+:root {
+  --tabatinga: #F3EDE1;
+  --tabatinga-soft: #FAF7F1;
+  --jenipapo: #191715;
+  --jenipapo-deep: #11100E;
+  --urucum: #9E3322;
+  --urucum-bright: #C24632;
+  --mantiqueira: #283A2C;
+  --seiva: #C8A87A;
+  --line-dark: rgba(243, 237, 225, 0.18);
+  --line-light: rgba(25, 23, 21, 0.14);
+  --font-serif: 'Bell MT Local', 'Bell MT', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --rail: 4rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 15px;
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  width: 100%;
+  height: 100%;
+  scroll-behavior: smooth;
+  scrollbar-color: var(--urucum) var(--jenipapo);
+}
+
+body {
+  margin: 0;
+  background: var(--jenipapo);
+  color: var(--jenipapo);
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  margin: 0 0 1.1rem 0;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 5.2vw, 5rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 3vw, 3rem);
+  line-height: 1.12;
+}
+
+h3, .subtitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1.5vw, 1.5rem);
+  line-height: 1.45;
+  max-width: 44rem;
+  margin: 0 0 1rem 0;
+}
+
+p {
+  margin: 0 0 1rem 0;
+  font-size: 0.98rem;
+}
+
+em {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+a {
+  color: var(--urucum);
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+a:hover {
+  color: var(--seiva);
+}
+
+/* Custom scrollbar (matches digitalcurator.art feel in Urucum) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--urucum);
+  border-radius: 8px;
+  min-width: 100px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--urucum-bright);
+}
+::-webkit-scrollbar-track {
+  background: var(--jenipapo-deep);
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.mediumButton {
+  text-decoration: none;
+  padding: 0.78rem 1.55rem;
+  border-radius: 0.2rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  transition: all 0.3s ease;
+}
+
+.primaryButton {
+  color: var(--tabatinga);
+  background: var(--urucum);
+  border: 1px solid var(--urucum);
+}
+.primaryButton:hover {
+  background: var(--urucum-bright);
+  border-color: var(--urucum-bright);
+  color: #fff;
+}
+
+.secondaryButton {
+  color: var(--jenipapo);
+  border: 1px solid rgba(25, 23, 21, 0.45);
+  background: transparent;
+}
+.secondaryButton:hover {
+  border-color: var(--jenipapo);
+  background: rgba(25, 23, 21, 0.06);
+  color: var(--jenipapo);
+}
+
+.secondaryButton.darkMode {
+  color: rgba(243, 237, 225, 0.72);
+  border: 1px solid rgba(243, 237, 225, 0.32);
+}
+.secondaryButton.darkMode:hover {
+  color: var(--tabatinga);
+  border-color: var(--tabatinga);
+  background: rgba(243, 237, 225, 0.06);
+}
+
+/* ==========================================================================
+   FIXED NAVIGATION RAIL & SLIDE-OUT DRAWERS (Exact digitalcurator.art pattern)
+   ========================================================================== */
+.menuCover {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--jenipapo-deep);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+.menuCover.opened {
+  opacity: 0.62;
+  visibility: visible;
+}
+
+.mainMenu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  align-items: stretch;
+  width: 100vw;
+  height: var(--rail);
+  pointer-events: none;
+}
+
+.menuFirstLevel {
+  pointer-events: auto;
+  width: 100%;
+  height: var(--rail);
+  background: var(--jenipapo-deep);
+  border-bottom: 1px solid var(--line-dark);
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 55;
+}
+
+.railButtons {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+}
+
+.menuIcon {
+  width: var(--rail);
+  height: var(--rail);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-left: 1px solid var(--line-dark);
+  background: transparent;
+  color: var(--tabatinga);
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.menuIcon.visible {
+  display: flex;
+}
+.menuIcon:hover {
+  background: rgba(243, 237, 225, 0.08);
+  color: var(--seiva);
+}
+.menuIcon svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+}
+
+.projectLogo {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0 1.2rem;
+  color: var(--tabatinga);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+}
+.projectLogo:hover {
+  color: var(--seiva);
+}
+.projectLogo img {
+  height: 22px;
+  width: auto;
+  display: block;
+}
+
+.menuSecondLevel {
+  pointer-events: auto;
+  position: fixed;
+  top: var(--rail);
+  left: 0;
+  width: min(320px, 85vw);
+  height: calc(100vh - var(--rail));
+  background: var(--jenipapo);
+  border-right: 1px solid var(--line-dark);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: translateX(-110%);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 52;
+}
+.menuSecondLevel.opened {
+  transform: translateX(0);
+}
+
+.menuNavLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.menuLink {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  color: var(--tabatinga);
+  padding: 0.65rem 0;
+  border-bottom: 1px solid rgba(243, 237, 225, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.menuLink span.num {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--urucum-bright);
+}
+.menuLink:hover {
+  color: var(--seiva);
+  padding-left: 0.4rem;
+}
+
+.menuMeta {
+  border-top: 1px solid var(--line-dark);
+  padding-top: 1.25rem;
+  color: rgba(243, 237, 225, 0.62);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.menuThirdLevel {
+  pointer-events: auto;
+  position: fixed;
+  top: var(--rail);
+  left: 0;
+  width: min(560px, 94vw);
+  height: calc(100vh - var(--rail));
+  background: var(--tabatinga);
+  color: var(--jenipapo);
+  border-right: 1px solid var(--line-light);
+  padding: 2.2rem 2.2rem;
+  overflow-y: auto;
+  transform: translateX(-110%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 53;
+}
+.menuThirdLevel.opened {
+  transform: translateX(0);
+}
+
+.filterGroup {
+  margin-bottom: 1.35rem;
+}
+.filterLabel {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--urucum);
+  font-weight: 600;
+  margin-bottom: 0.55rem;
+}
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.chip {
+  padding: 0.42rem 0.9rem;
+  border: 1px solid rgba(25, 23, 21, 0.25);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  background: var(--tabatinga-soft);
+  color: var(--jenipapo);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.chip:hover {
+  border-color: var(--urucum);
+}
+.chip.active {
+  background: var(--jenipapo);
+  color: var(--tabatinga);
+  border-color: var(--jenipapo);
+}
+.filterResults {
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+.resultCard {
+  background: var(--tabatinga-soft);
+  border: 1px solid var(--line-light);
+  border-radius: 4px;
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.resultCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--urucum);
+}
+.resultCard .thumb {
+  height: 92px;
+  border-radius: 2px;
+  margin-bottom: 0.55rem;
+  overflow: hidden;
+}
+.resultCard h4 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1rem;
+  margin: 0 0 0.2rem 0;
+}
+.resultCard small {
+  font-size: 0.72rem;
+  color: rgba(25, 23, 21, 0.65);
+}
+
+/* ==========================================================================
+   MAIN CONTAINER & EXHIBITION ROOMS
+   ========================================================================== */
+.container {
+  width: 100%;
+  min-height: 100vh;
+  margin-top: var(--rail);
+  transition: filter 0.45s ease;
+  position: relative;
+}
+.container.blurred {
+  filter: blur(7px);
+}
+
+.progressBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--urucum);
+  z-index: 60;
+  transition: width 0.08s linear;
+}
+
+.mainSection {
+  width: 100%;
+  padding: 3rem 1.8rem;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* 1. TITLE SCREEN (HERO) */
+.titleScreen {
+  background: var(--jenipapo);
+  color: var(--tabatinga);
+  min-height: calc(100vh - var(--rail));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 6;
+}
+.heroTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line-dark);
+  padding-bottom: 1rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(243, 237, 225, 0.58);
+}
+.heroTop strong {
+  color: var(--urucum-bright);
+  font-weight: 600;
+}
+.titlePart {
+  margin: auto 0;
+  padding: 2.5rem 0;
+  max-width: 48rem;
+}
+.heroBrandRow {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.6rem;
+}
+.heroBrandRow img {
+  height: 82px;
+  width: auto;
+}
+.titlePart h1 {
+  color: var(--tabatinga);
+  margin-bottom: 1.25rem;
+}
+.titlePart .subtitle {
+  color: rgba(243, 237, 225, 0.8);
+}
+.titlePart .word {
+  display: inline-block;
+  opacity: 0;
+  animation: textFocusIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes textFocusIn {
+  0% { filter: blur(6px); opacity: 0; transform: translateY(6px); }
+  100% { filter: blur(0); opacity: 1; transform: translateY(0); }
+}
+
+.heroBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.scrollHint {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: rgba(243, 237, 225, 0.6);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.mouseIcon {
+  width: 22px;
+  height: 36px;
+  border: 1.5px solid rgba(243, 237, 225, 0.55);
+  border-radius: 12px;
+  position: relative;
+}
+.mouseIcon::after {
+  content: '';
+  width: 3px;
+  height: 6px;
+  background: var(--urucum-bright);
+  border-radius: 2px;
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: mousePulse 1.8s infinite;
+}
+@keyframes mousePulse {
+  0%, 100% { opacity: 1; transform: translate(-50%, 0); }
+  60% { opacity: 0.3; transform: translate(-50%, 9px); }
+}
+
+/* 2. GALLERY WALL (3-STRIP HORIZONTAL ARTWORK MOSAIC) */
+.introGallery {
+  background: #221D1A;
+  color: var(--tabatinga);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  overflow: hidden;
+}
+.galleryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  max-width: 680px;
+}
+.galleryHeader h2 {
+  font-size: clamp(1.5rem, 2.2vw, 2.15rem);
+  color: var(--tabatinga);
+  margin: 0;
+}
+.kicker {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--urucum-bright);
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+  display: block;
+}
+.galleryStrips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.stripRow {
+  display: flex;
+  gap: 0.9rem;
+  will-change: transform;
+  transition: transform 0.08s linear;
+}
+.revealOnScroll {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.revealOnScroll.inView {
+  opacity: 1;
+  transform: translateY(0);
+}
+.artTile {
+  position: relative;
+  width: 240px;
+  height: 155px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(243, 237, 225, 0.14);
+  cursor: pointer;
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+.artTile:hover {
+  transform: scale(1.03);
+  border-color: var(--seiva);
+  z-index: 3;
+}
+.artTile .tileCaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.55rem 0.75rem;
+  background: linear-gradient(to top, rgba(17,16,14,0.92), transparent);
+  color: var(--tabatinga);
+  font-size: 0.76rem;
+}
+.artTile .tileCaption strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+
+/* 3. LAND INFO (TERRITÓRIO: TAUBATÉ & VALE DO PARAÍBA) */
+.landInfo {
+  background: var(--tabatinga);
+  color: var(--jenipapo);
+  display: flex;
+  align-items: center;
+}
+.landInfo article {
+  max-width: 36rem;
+}
+.landInfo .kicker {
+  color: var(--urucum);
+}
+.territoryPillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.25rem;
+}
+.territoryPill {
+  font-size: 0.76rem;
+  padding: 0.32rem 0.78rem;
+  border: 1px solid rgba(25, 23, 21, 0.25);
+  border-radius: 2px;
+  color: var(--jenipapo);
+  background: var(--tabatinga-soft);
+}
+
+/* 4. INTRO MAP (DIAGRAMA TOPOGRÁFICO DO VALE DO PARAÍBA) */
+.introMap {
+  background: var(--mantiqueira);
+  color: var(--tabatinga);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem;
+}
+.mapCanvas {
+  width: min(560px, 100%);
+  background: rgba(25, 23, 21, 0.32);
+  border: 1px solid rgba(243, 237, 225, 0.18);
+  border-radius: 4px;
+  padding: 1.5rem;
+}
+
+/* 5. MUSEUMS / ROOTS & REFERENCES INDEX (2-COLUMN EDITORIAL LIST) */
+.museumsInfo {
+  background: var(--tabatinga-soft);
+  color: var(--jenipapo);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.museumsInfo .kicker {
+  color: var(--urucum);
+}
+.rootsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.45rem 1.8rem;
+  font-size: 0.88rem;
+  color: rgba(25, 23, 21, 0.78);
+}
+.rootsList div {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid rgba(25, 23, 21, 0.09);
+}
+.rootsList strong {
+  color: var(--jenipapo);
+  font-weight: 500;
+}
+
+.trioGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(200px, 1fr));
+  gap: 1.1rem;
+  margin-top: 0.5rem;
+}
+.trioCard {
+  background: var(--tabatinga);
+  border: 1px solid var(--line-light);
+  border-top: 3px solid var(--urucum);
+  padding: 1.15rem 1.2rem;
+}
+.trioCard h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.25rem;
+}
+.trioCard .role {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--urucum);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.6rem;
+}
+.trioCard p {
+  font-size: 0.86rem;
+  margin: 0;
+  color: rgba(25, 23, 21, 0.8);
+}
+
+/* 6. VISION FRAMES (CAMADAS DA MATÉRIA & ETNOVISÃO WITH BOUNDBOX FOCUS) */
+.visionSection {
+  background: var(--jenipapo);
+  color: var(--tabatinga);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+}
+.visionIntro {
+  max-width: 34rem;
+}
+.visionStrip {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.visionFrame {
+  position: relative;
+  width: 320px;
+  height: 410px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(243, 237, 225, 0.16);
+  background: #211D1A;
+  cursor: pointer;
+}
+.boundBox {
+  position: absolute;
+  border: 1.5px solid var(--tabatinga);
+  border-radius: 2px;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+.boundBox span {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(25, 23, 21, 0.82);
+  color: var(--tabatinga);
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+.visionFrame.focuseIn .boundBox,
+.visionFrame:hover .boundBox {
+  opacity: 1;
+  transform: scale(1);
+}
+.visionFrame.focuseIn .boundBox:nth-child(2),
+.visionFrame:hover .boundBox:nth-child(2) {
+  transition-delay: 0.15s;
+}
+.visionCaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1rem 1.1rem;
+  background: linear-gradient(to top, rgba(17,16,14,0.95), transparent);
+}
+.visionCaption h4 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.2rem;
+  margin: 0 0 0.2rem 0;
+  color: var(--tabatinga);
+}
+.visionCaption p {
+  font-size: 0.78rem;
+  margin: 0;
+  color: rgba(243, 237, 225, 0.72);
+}
+
+/* 7. CALL TO ACTION / FINAL HALL */
+.callToAction {
+  background: var(--tabatinga);
+  color: var(--jenipapo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.callToAction article {
+  max-width: 38rem;
+}
+.callToAction .kicker {
+  color: var(--urucum);
+}
+.ctaButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.ctaFooter {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: rgba(25, 23, 21, 0.65);
+}
+
+/* ==========================================================================
+   ARTWORK LIGHTBOX MODAL
+   ========================================================================== */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(17, 16, 14, 0.84);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.modalBackdrop.open {
+  display: flex;
+}
+.modalBox {
+  background: var(--tabatinga);
+  color: var(--jenipapo);
+  max-width: 820px;
+  width: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+.artTile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+.artTile:hover img {
+  transform: scale(1.06);
+}
+.lensBadge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: rgba(25, 23, 21, 0.78);
+  color: var(--tabatinga);
+  border: 1px solid rgba(243, 237, 225, 0.18);
+}
+.resultCard .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.visionFrame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.modalVisual {
+  background: var(--jenipapo);
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.modalPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.modalWatermark {
+  position: absolute;
+  bottom: 14px;
+  right: 16px;
+  height: 22px;
+  width: auto;
+  opacity: 0.85;
+  pointer-events: none;
+}
+.modalBody {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.modalClose {
+  align-self: flex-end;
+  background: none;
+  border: 1px solid var(--line-light);
+  color: var(--jenipapo);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.modalClose:hover {
+  border-color: var(--urucum);
+  color: var(--urucum);
+}
+
+/* ==========================================================================
+   DESKTOP HORIZONTAL MUSEUM LAYOUT (>= 960px — matches digitalcurator.art)
+   ========================================================================== */
+@media screen and (min-width: 960px) {
+  body {
+    padding-left: var(--rail);
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .mainMenu {
+    width: var(--rail);
+    height: 100vh;
+    flex-direction: column;
+  }
+
+  .menuFirstLevel {
+    width: var(--rail);
+    height: 100vh;
+    flex-direction: column-reverse;
+    border-bottom: none;
+    border-right: 1px solid var(--line-dark);
+  }
+
+  .railButtons {
+    flex-direction: column;
+    height: auto;
+    width: 100%;
+  }
+
+  .menuIcon {
+    border-left: none;
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .projectLogo {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    padding: 1.4rem 0;
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    width: 100%;
+  }
+  .projectLogo img {
+    transform: rotate(90deg);
+    width: 20px;
+    height: auto;
+  }
+
+  .menuSecondLevel,
+  .menuThirdLevel {
+    top: 0;
+    left: var(--rail);
+    height: 100vh;
+  }
+
+  .progressBar {
+    left: var(--rail);
+  }
+
+  .container {
+    margin-top: 0;
+    height: 100vh;
+    width: calc(100vw - var(--rail));
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .mainSection {
+    width: auto;
+    height: 100vh;
+    padding: 3.2rem 4rem;
+  }
+
+  .titleScreen {
+    min-width: 74vw;
+  }
+
+  .introGallery {
+    min-width: 920px;
+    padding: 2.5rem 3.5rem;
+  }
+
+  .landInfo {
+    min-width: 680px;
+    padding: 3.5rem 4.5rem;
+  }
+
+  .introMap {
+    min-width: 660px;
+  }
+
+  .museumsInfo {
+    min-width: 1080px;
+    justify-content: center;
+    padding: 3rem 4.5rem;
+  }
+
+  .visionSection {
+    min-width: 1520px;
+    flex-direction: row;
+    align-items: center;
+    gap: 3rem;
+    padding: 3rem 4.5rem;
+  }
+
+  .visionStrip {
+    flex-wrap: nowrap;
+  }
+
+  .callToAction {
+    min-width: 740px;
+    padding: 3.5rem 5rem;
+  }
+}
+
+@media screen and (max-width: 959px) {
+  .mainSection {
+    scroll-margin-top: 4.25rem;
+  }
+  .artTile {
+    width: 195px;
+    height: 130px;
+  }
+  .visionStrip {
+    flex-direction: column;
+    align-items: center;
+  }
+  .visionFrame {
+    width: 100%;
+    max-width: 380px;
+    height: 410px;
+  }
+  .heroBrandRow img {
+    height: 68px;
+  }
+  .scrollHint span {
+    font-size: 0.74rem;
+  }
+}
+
+@media screen and (max-width: 720px) {
+  .trioGrid {
+    grid-template-columns: 1fr;
+  }
+  .modalBox {
+    grid-template-columns: 1fr;
+  }
+  .filterResults {
+    grid-template-columns: 1fr;
+  }
+}
